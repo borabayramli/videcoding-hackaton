@@ -1,0 +1,38 @@
+🎯 IFTS AI Hackathon: AI-Powered Agile Manager
+Tema: Yapay Zeka Destekli Akıllı Scrum/Kanban Asistanı ve Yönetim Paneli
+Hedef: Geleneksel Scrum/Kanban süreçlerindeki sprint planlama ve raporlama iş yükünü optimize ederek, takımların tamamen "kod geliştirmeye" ve "değer üretmeye" odaklanmasını sağlamak.
+
+📋 Beklenen Ana Özellikler (Epikler)
+Yarışmacıların geliştireceği MVP (Minimum Uygulanabilir Ürün), aşağıdaki üç ana yeteneğe sahip olmalıdır:
+•	1. Akıllı Planlama (Predictive Planning): 
+o	Jira backlog'undan seçilen task’ları ve size’larını okuyabilmeli. (Jira üzerinde bir yazma işlemi yapılmamalıdır, sadece okuma.)
+o	Takımın geçmiş sprint verilerini (hız/velocity) analiz ederek, backlog’dan planlamaya dahil edilen yeni task’ların size’ları için objektif yapay zeka tahmini (Predictive Sizing) yapabilmeli.
+o	Bonus: Task’ların bloklanma nedenlerine AI desteği için çözümler önerebilmeli.
+•	2. Otomatik Görev Kırılımı ve Akıllı Atama (Task Decomposition): 
+o	Planlamaya dahil edilen bir task’ı saniyeler içinde mantıklı teknik alt görevlere (Frontend, Backend, DB, Test vb.) bölmeli.
+o	Takım üyelerinin yetkinlik matrisine ve mevcut sprint yüklerine (kapasite) bakarak, görevleri en uygun kişilere akıllı eşleştirme ile en uygun atamayı önermeli.
+o	Oluşturulan bu alt görevleri ve atama önerilerini rapor olarak sunabilmeli.
+•	3. AI Sprint Review ve Yönetici Paneli (Dashboard): 
+o	"Bu Sprint Ne Başardık?" odaklı otomatik bir demo raporu ve özet metni üretmeli.
+o	Planlanan vs. Gerçekleşen (Süre/Puan) sapma metriklerini görselleştiren bir dashboard sunmalı.
+o	Bonus: Gerçekleştirilemeyen task’lar için sprint’ler arası geçişkenlik (sonraki sprint’lere kalma durumu) metriği hesaplamalı.
+o	Bonus: Sprint için 1-100 skalasında sprint-health skoru hesaplamalı.
+
+🛠️ Önerilen Teknoloji Yığını ve Araçlar
+Katılımcılar çözümlerini geliştirirken aşağıdaki araçları ve teknolojileri (veya muadillerini) kullanmakta serbesttir:
+•	Arayüz (Frontend): React, Next.js, Vue.js veya mikro-ön yüz …vb. çözümleri. (Tercihen Slack/Teams entegrasyonu sağlayan bot ara yüzleri).
+•	Backend & Entegrasyon: Node.js, Python (FastAPI/Flask)  … vb.+ Jira REST API.
+•	AI & LLM Altyapısı: Dilediğiniz AI aracının (Cursor, Copilot, ChatGPT, Claude vb.) seçimi tamamen size bırakılmıştır.
+
+⚖️ Jüri Değerlendirme Kriterleri
+Kriter	Ağırlık	Odak Noktası
+Tamlık & Çalışan Demo	%35	Hackathon kapsamında beklenen teknik ihtiyaçların karşılanma şekli & tabi ki çalışan bir uygulama hazırlanması
+AI Kullanım Becerisi	%35	Takımın AI araçlarını geliştirme sürecine ne kadar entegre ettiği & AI kullanım yöntemleri ve derinliği
+Kullanıcı Deneyimi (UI/UX)	%15	AI araçları kullanılarak akıcı, etkin ve anlaşılır bir ara yüz hazırlanması
+Özgünlük & Yaratıcılık	%15	İhtiyaçların karşılanmasında kullanılan yaratıcılık & AI destekli inovatif çözümler
+
+💻 GitHub Repository ve Kod Seviyesinde Dikkat Edilmesi Gerekenler 
+Geliştirdiğiniz projeyi saat tam 17:00'de GitHub repo linki olarak teslim etmeniz gerekmektedir, geç teslim kabul edilmeyecektir. AI jürisinin doğru değerlendirme yapabilmesi için aşağıdaki maddelere repo'nuzda yer vermeyi unutmayın:
+•	README Dosyası: Projenizin ne olduğunu, ne işe yaradığını, nasıl çalıştığını, gerekli kurulum adımlarını ve .env.example dosyasını ekleyin. Ayrıca projede kullanılan tüm AI araçlarını (claude, codex, copilot, model bilgileri vb.), varsa MCP listesini, entegre ettiğiniz API'leri, ekran görüntülerini ve canlıya aldıysanız Deploy URL'ini README'de mutlaka belirtin. 
+•	Dökümantasyon (docs/): Proje klasörünüzün içinde bir docs/ klasörü açarak projenin  planını, geliştirme fazlarını ve temel mimari yapısını anlatan .md (Markdown) dosyaları bulundurun. 
+•	AI ve Agent Yapılandırma Dosyaları: Geliştirme sürecinde yapay zekayı nasıl yönlendirdiğinizi ve sürece nasıl dahil ettiğinizi repoda gösterin. Tercih ettiğiniz araca göre (Cursor, Claude, Copilot, ChatGPT vb.) kullandığınız prompt yapılandırma dosyalarını, özel talimatları (örn: CLAUDE.md, .cursorrules, .github/copilot-instructions.md), varsa agent/skill ayarlarını veya model entegrasyon dosyalarını mutlaka GitHub'a yükleyin. 

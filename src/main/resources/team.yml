@@ -1,0 +1,36 @@
+# Skill matrix for CHICAGOBILLS squad.
+# capacity = haftalik calisma saati, currentLoad = mevcut yuklenmis is saati
+# availability 0.0..1.0 (1.0 = tam musait, 0.5 = yarim gun izin/destekte).
+# Demo icin manuel doldurulmus ornek veridir; production'da bu YAML DB'ye veya
+# API arkasi bir provider'a tasinmalidir.
+team:
+  - name: Ahmet
+    skills: [Java, Spring, REST, Oracle]
+    capacity: 40
+    currentLoad: 24
+    availability: 1.0
+  - name: Ayşe
+    skills: [React, TypeScript, CSS, HTML]
+    capacity: 40
+    currentLoad: 12
+    availability: 1.0
+  - name: Mehmet
+    skills: [PostgreSQL, SQL, Java, Backend]
+    capacity: 40
+    currentLoad: 32
+    availability: 0.5
+  - name: Zeynep
+    skills: [Testing, Selenium, JUnit, QA]
+    capacity: 40
+    currentLoad: 16
+    availability: 1.0
+  - name: Emre
+    skills: [DevOps, Docker, Kubernetes, CI/CD, Linux]
+    capacity: 40
+    currentLoad: 20
+    availability: 1.0
+  - name: Burak
+    skills: [Integration, Kafka, REST, Java, Spring]
+    capacity: 40
+    currentLoad: 28
+    availability: 1.0

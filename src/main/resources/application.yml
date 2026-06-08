@@ -1,0 +1,57 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: jira-api
+  mvc:
+    log-resolved-exception: false
+  jackson:
+    default-property-inclusion: non_null
+
+jira:
+  base-url: https://jira.turkcell.com.tr
+  http-timeout-seconds: 30
+  squad:
+    system-group-patterns:
+      - "(?i)jira-.*"
+      - "(?i)confluence-.*"
+      - "(?i)bitbucket-.*"
+      - "(?i)stash-.*"
+      - "(?i)atlassian-.*"
+
+auth:
+  token-ttl-seconds: 3600
+  cleanup-interval-seconds: 300
+
+# AI Agile Manager - LLM + agile + team config
+llm:
+  provider: ${LLM_PROVIDER:openai}              # openai | stub
+  api-key: ${OPENAI_API_KEY:}                   # env var ile ver (repoda saklama)
+  model: gpt-4o
+  base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+  response-timeout-seconds: 30
+  temperature: 0.2
+  retry-on-parse-failure: true
+  similar-issues-limit: 5
+  organization: ${OPENAI_ORG_ID:}
+
+agile:
+  # Backlog JQL: text-based — Turkcell tenant'ta "İlgili Squad" yapısal field değil,
+  # description'da yazılı text. text~ tüm text alanlarını tarar.
+  backlog-jql: "text ~ \"CHICAGOBILLS\" AND statusCategory != Done ORDER BY priority DESC, updated DESC"
+  # Closed sprint JQL — son 90 gün Done olan CHICAGOBILLS işleri (velocity için).
+  closed-sprints-jql: "text ~ \"CHICAGOBILLS\" AND statusCategory = Done AND resolutiondate >= -90d"
+  story-point-field: customfield_28820          # Turkcell Jira DC tenant; doğrulandı: 4 issue'da 1/2/3/15 değerleri
+  velocity-last-n-sprints: 4
+  max-results: 50
+
+team:
+  skill-matrix-resource: classpath:team.yml
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.turkcell.jiracli: DEBUG
