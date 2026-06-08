@@ -1,1 +1,1 @@
-# videcoding-hackaton
+# vibecoding-hackaton
